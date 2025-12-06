@@ -1,0 +1,25 @@
+# AI 视频声音克隆工具 - 核心依赖
+# Python 3.9+ 推荐 Python 3.10 或 3.11
+
+# 深度学习框架
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# TTS 语音合成
+coqui-tts>=0.24.0
+
+# 语音识别
+openai-whisper>=20231117
+
+# 视频处理
+moviepy>=1.0.3
+imageio-ffmpeg>=0.4.9
+
+# Web 界面
+gradio>=4.0.0
+
+# 语言检测
+langdetect>=1.0.9
+
+# 其他工具
+numpy>=1.24.0

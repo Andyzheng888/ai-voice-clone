@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# 虚拟环境
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# 模型文件（太大）
+*.pth
+*.pt
+models/
+
+# 打包文件
+*.zip
+voice_clone_tool*/
+voice_clone_exe_builder/
+python_embed/
+packages/
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+*.bak

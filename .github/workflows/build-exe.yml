@@ -1,0 +1,44 @@
+name: 打包 Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v3
+    
+    - name: 设置 Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: 安装依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pyinstaller
+    
+    - name: 打包成 EXE
+      run: |
+        pyinstaller --name=AI语音克隆工具 --onefile --windowed --clean --noconfirm --hidden-import=gradio --hidden-import=TTS --hidden-import=whisper --hidden-import=torch --hidden-import=torchaudio --hidden-import=moviepy --hidden-import=langdetect --collect-all=gradio --collect-all=TTS --collect-all=gradio_client voice_clone_app.py
+    
+    - name: 上传 EXE 文件
+      uses: actions/upload-artifact@v3
+      with:
+        name: AI语音克隆工具-exe
+        path: dist/AI语音克隆工具.exe
+        retention-days: 30
+    
+    - name: 创建 Release（如果是 tag）
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: dist/AI语音克隆工具.exe
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
